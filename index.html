@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burger Tres Niños · Carta</title>
+  <meta name="description" content="Carta de Burger Tres Niños. Pedidos y reparto a domicilio.">
+  <link rel="stylesheet" href="assets/fa/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Cabecera -->
+  <header class="hero">
+    <div class="hero-marca">
+      <img class="hero-logo" id="hero-logo" src="assets/logo.png" alt="Burger Tres Niños">
+      <div class="hero-texto" id="hero-texto" hidden>
+        <i class="fa-solid fa-burger hero-icono"></i>
+        <h1>BURGER <span>TRES NIÑOS</span></h1>
+      </div>
+    </div>
+    <p class="hero-lema">Pedidos y reparto a domicilio</p>
+    <a class="hero-tel" href="tel:+34624061788">
+      <i class="fa-solid fa-phone"></i> 624 061 788
+    </a>
+  </header>
+
+  <!-- Navegación de categorías -->
+  <nav class="cats" id="cats" aria-label="Categorías de la carta"></nav>
+
+  <!-- Carta -->
+  <main class="carta" id="carta"></main>
+
+  <!-- Leyenda de alérgenos -->
+  <section class="leyenda" id="leyenda">
+    <h2><i class="fa-solid fa-circle-info"></i> Leyenda de alérgenos</h2>
+    <ul id="leyenda-lista"></ul>
+  </section>
+
+  <footer class="pie">
+    <p><strong>Burger Tres Niños</strong> · Pedidos y reparto a domicilio</p>
+    <a href="tel:+34624061788"><i class="fa-solid fa-phone"></i> 624 061 788</a>
+  </footer>
+
+  <!-- Botón flotante de QR -->
+  <button class="qr-fab" id="qr-fab" title="Ver código QR de la carta" aria-label="Ver código QR">
+    <i class="fa-solid fa-qrcode"></i>
+  </button>
+
+  <!-- Modal del QR -->
+  <div class="modal" id="qr-modal" hidden>
+    <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="qr-titulo">
+      <button class="modal-cerrar" id="qr-cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+      <h2 id="qr-titulo"><i class="fa-solid fa-qrcode"></i> QR de la carta</h2>
+      <p class="modal-texto">Escanea con la cámara del móvil para ver la carta</p>
+      <div class="qr-contenedor" id="qr-contenedor"></div>
+      <div class="modal-acciones">
+        <button class="btn" id="qr-imprimir"><i class="fa-solid fa-print"></i> Imprimir</button>
+        <button class="btn btn-secundario" id="qr-copiar"><i class="fa-solid fa-link"></i> Copiar enlace</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/qrcode.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
