@@ -64,6 +64,7 @@
     <p>Imprime y coloca un QR en cada mesa. Al escanearlo se abre la carta con la mesa ya asignada.</p>
     <div class="acciones">
       <button class="btn" id="imprimir" type="button"><i class="fa-solid fa-print"></i> Imprimir todos</button>
+      <button class="btn btn-secundario" id="descargar" type="button"><i class="fa-solid fa-download"></i> Descargar imagen PNG</button>
       <a class="btn btn-secundario" href="index.html"><i class="fa-solid fa-arrow-left"></i> Volver a la carta</a>
     </div>
   </div>
@@ -92,6 +93,68 @@
     }
 
     document.getElementById("imprimir").addEventListener("click", () => window.print());
+
+    /* Descarga una imagen con los 20 QR (por si el diálogo de impresión no está disponible) */
+    document.getElementById("descargar").addEventListener("click", () => {
+      const COLS = 4, FILAS = 5;
+      const CUEVA = 60;                 // margen entre tarjetas
+      const TAM_QR = 200;               // lado del QR
+      const ALTO_TARJETA = TAM_QR + 70; // QR + rótulo
+      const ancho = COLS * (TAM_QR + CUEVA) + CUEVA;
+      const alto = FILAS * (ALTO_TARJETA + CUEVA) + CUEVA;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = ancho;
+      canvas.height = alto;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, ancho, alto);
+
+      for (let mesa = 1; mesa <= 20; mesa++) {
+        const qr = qrcode(0, "M");
+        qr.addData(`${BASE}?mesa=${mesa}`);
+        qr.make();
+
+        const col = (mesa - 1) % COLS;
+        const fil = Math.floor((mesa - 1) / COLS);
+        const x0 = CUEVA + col * (TAM_QR + CUEVA);
+        const y0 = CUEVA + fil * (ALTO_TARJETA + CUEVA);
+
+        // Rótulo
+        ctx.fillStyle = "#c81f1f";
+        ctx.fillRect(x0, y0, TAM_QR, 34);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 22px Arial";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`MESA ${mesa}`, x0 + TAM_QR / 2, y0 + 18);
+
+        // QR
+        const n = qr.getModuleCount();
+        const tam = TAM_QR / n;
+        ctx.fillStyle = "#000000";
+        for (let f = 0; f < n; f++) {
+          for (let c = 0; c < n; c++) {
+            if (qr.isDark(f, c)) {
+              ctx.fillRect(x0 + c * tam, y0 + 34 + f * tam, Math.ceil(tam), Math.ceil(tam));
+            }
+          }
+        }
+
+        // Pie
+        ctx.fillStyle = "#7a6c5f";
+        ctx.font = "15px Arial";
+        ctx.fillText("Escanea para ver la carta y pedir", x0 + TAM_QR / 2, y0 + 34 + TAM_QR + 18);
+      }
+
+      canvas.toBlob((blob) => {
+        const enlace = document.createElement("a");
+        enlace.href = URL.createObjectURL(blob);
+        enlace.download = "qr-mesas-burger-tres-ninos.png";
+        enlace.click();
+        URL.revokeObjectURL(enlace.href);
+      }, "image/png");
+    });
   </script>
 </body>
 </html>
