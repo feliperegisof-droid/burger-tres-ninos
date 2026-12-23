@@ -12,6 +12,9 @@
 
   <!-- Cabecera -->
   <header class="hero">
+    <div class="mesa-badge" id="mesa-badge" hidden>
+      <i class="fa-solid fa-utensils"></i> Mesa <span id="mesa-numero"></span>
+    </div>
     <div class="hero-marca">
       <img class="hero-logo" id="hero-logo" src="assets/logo.png" alt="Burger Tres Niños">
       <div class="hero-texto" id="hero-texto" hidden>
@@ -42,6 +45,62 @@
     <a href="tel:+34624061788"><i class="fa-solid fa-phone"></i> 624 061 788</a>
   </footer>
 
+  <!-- Barra de comanda -->
+  <div class="comanda-barra" id="comanda-barra" hidden>
+    <span class="barra-info">
+      <i class="fa-solid fa-basket-shopping"></i>
+      <span id="barra-cantidad">0</span> · <strong id="barra-total">0€</strong>
+    </span>
+    <button class="btn" id="abrir-carrito" type="button">Ver comanda</button>
+  </div>
+
+  <!-- Modal de la comanda -->
+  <div class="modal" id="carrito-modal" hidden>
+    <div class="modal-caja modal-carrito" role="dialog" aria-modal="true" aria-labelledby="carrito-titulo">
+      <button class="modal-cerrar" id="carrito-cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+
+      <div id="carrito-form">
+        <h2 id="carrito-titulo"><i class="fa-solid fa-basket-shopping"></i> Mi comanda</h2>
+        <p class="modal-texto" id="carrito-mesa"></p>
+
+        <ul class="carrito-lista" id="carrito-lista"></ul>
+        <p class="carrito-vacio" id="carrito-vacio">Aún no has añadido nada</p>
+
+        <div class="campo" id="campo-mesa" hidden>
+          <label for="pedido-mesa">Mesa</label>
+          <select id="pedido-mesa"></select>
+        </div>
+
+        <div class="campo">
+          <label for="pedido-nombre">Tu nombre</label>
+          <input type="text" id="pedido-nombre" maxlength="60" placeholder="¿Cómo te llamas?" autocomplete="name">
+        </div>
+
+        <div class="carrito-total">
+          <span>Total</span>
+          <strong id="carrito-total">0€</strong>
+        </div>
+
+        <p class="carrito-error" id="carrito-error" hidden></p>
+
+        <button class="btn btn-grande" id="enviar-pedido" type="button">
+          <i class="fa-solid fa-paper-plane"></i> Enviar pedido a cocina
+        </button>
+      </div>
+
+      <div id="carrito-exito" hidden>
+        <div class="exito-icono"><i class="fa-solid fa-check"></i></div>
+        <h2>¡Pedido enviado!</h2>
+        <p class="exito-detalle" id="exito-detalle"></p>
+        <p class="modal-texto">Cocina ya tiene tu pedido. En unos minutos lo tendrás.</p>
+        <div class="modal-acciones">
+          <button class="btn" id="seguir-pidiendo" type="button">Seguir pidiendo</button>
+          <button class="btn btn-secundario" id="ver-carta" type="button">Ver carta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Botón flotante de QR -->
   <button class="qr-fab" id="qr-fab" title="Ver código QR de la carta" aria-label="Ver código QR">
     <i class="fa-solid fa-qrcode"></i>
@@ -63,6 +122,8 @@
 
   <script src="js/qrcode.js"></script>
   <script src="js/menu.js"></script>
+  <script src="js/config.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/pedido.js"></script>
 </body>
 </html>

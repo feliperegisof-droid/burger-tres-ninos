@@ -385,6 +385,193 @@ body {
   .plato-precios { margin-left: auto; }
 }
 
+/* ---------- Badge de mesa ---------- */
+.mesa-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: rgba(0, 0, 0, .28);
+  border: 2px solid var(--amarillo);
+  color: var(--amarillo);
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: .35rem 1.1rem;
+  border-radius: 999px;
+  margin-bottom: .8rem;
+  font-size: .95rem;
+}
+
+/* ---------- Botones añadir ---------- */
+.anadir-fila { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .55rem; }
+
+.btn-anadir {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  border: 2px solid var(--rojo);
+  background: #fff;
+  color: var(--rojo-oscuro);
+  font-weight: 800;
+  font-size: .85rem;
+  padding: .35rem .85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s, color .15s, transform .1s;
+}
+
+.btn-anadir:hover { background: var(--rojo); color: #fff; }
+.btn-anadir.pulsado { background: var(--rojo); color: #fff; transform: scale(.94); }
+
+/* ---------- Barra de comanda ---------- */
+.comanda-barra {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 1rem;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--rojo-oscuro);
+  color: #fff;
+  padding: .6rem .7rem .6rem 1.2rem;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+  width: min(92%, 480px);
+  justify-content: space-between;
+}
+
+.comanda-barra[hidden] { display: none; }
+
+.barra-info { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
+.barra-info i { color: var(--amarillo); }
+
+.comanda-barra .btn { padding: .5rem 1.1rem; background: var(--amarillo); color: var(--texto); }
+.comanda-barra .btn:hover { background: #ffd75e; }
+
+/* ---------- Modal de comanda ---------- */
+.modal-carrito { max-width: 26rem; text-align: left; }
+
+.campo { margin: .8rem 0; }
+
+.campo label {
+  display: block;
+  font-weight: 700;
+  font-size: .85rem;
+  margin-bottom: .3rem;
+  color: var(--rojo-oscuro);
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: .65rem .8rem;
+  border: 2px solid #e8d7bb;
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #fffdf8;
+}
+
+.campo input:focus,
+.campo select:focus { outline: none; border-color: var(--naranja); }
+
+.carrito-lista { list-style: none; margin: .5rem 0; padding: 0; max-height: 40vh; overflow-y: auto; }
+
+.carrito-linea {
+  background: #fffdf6;
+  border: 1px solid #f0e2cd;
+  border-radius: 10px;
+  padding: .55rem .7rem;
+  margin-bottom: .5rem;
+}
+
+.linea-principal { display: flex; align-items: center; gap: .6rem; }
+
+.cant { display: flex; align-items: center; gap: .45rem; }
+
+.cant button {
+  width: 1.7rem;
+  height: 1.7rem;
+  border: none;
+  border-radius: 50%;
+  background: var(--rojo);
+  color: #fff;
+  font-size: .75rem;
+  cursor: pointer;
+}
+
+.cant button:hover { background: var(--rojo-oscuro); }
+.cant span { font-weight: 800; min-width: 1.2rem; text-align: center; }
+
+.linea-nombre { flex: 1; font-weight: 600; font-size: .95rem; }
+.linea-precio { font-weight: 800; color: var(--rojo-oscuro); }
+
+.linea-nota {
+  width: 100%;
+  margin-top: .4rem;
+  padding: .35rem .55rem;
+  border: 1px dashed #e0cba6;
+  border-radius: 8px;
+  font-size: .83rem;
+  background: transparent;
+}
+
+.linea-nota:focus { outline: none; border-style: solid; border-color: var(--naranja); }
+
+.carrito-vacio { color: var(--gris); text-align: center; font-size: .92rem; margin: 1rem 0; }
+
+.carrito-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+  border-top: 2px dashed #e8d7bb;
+  padding-top: .7rem;
+  margin-top: .7rem;
+}
+
+.carrito-total strong { color: var(--rojo-oscuro); font-size: 1.35rem; }
+
+.carrito-error {
+  background: #fdeaea;
+  color: var(--rojo-oscuro);
+  border: 1px solid #f3c5c5;
+  border-radius: 8px;
+  padding: .55rem .75rem;
+  font-size: .88rem;
+  margin: .6rem 0 0;
+}
+
+.btn-grande { width: 100%; padding: .85rem; font-size: 1.05rem; margin-top: .8rem; }
+
+.btn-deshabilitado,
+.btn:disabled {
+  background: #d9cbb6 !important;
+  color: #7a6c5f !important;
+  cursor: not-allowed;
+}
+
+/* ---------- Éxito ---------- */
+.exito-icono {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto .6rem;
+  border-radius: 50%;
+  background: #2e9e44;
+  color: #fff;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(46, 158, 68, .4);
+}
+
+#carrito-exito { text-align: center; }
+#carrito-exito h2 { justify-content: center; }
+
+.exito-detalle { font-size: 1rem; color: var(--texto); margin: .3rem 0 .2rem; }
+
 /* ---------- Impresión solo del QR ---------- */
 @media print {
   body * { visibility: hidden; }

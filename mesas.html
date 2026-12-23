@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QRs por mesa · Burger Tres Niños</title>
+  <link rel="stylesheet" href="assets/fa/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body { background: #f4ead9; }
+    .mesas-top {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem .5rem;
+      text-align: center;
+    }
+    .mesas-top h1 { color: var(--rojo-oscuro); margin: 0 0 .3rem; }
+    .mesas-top p { color: var(--gris); margin: 0 0 1rem; }
+    .acciones { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
+
+    .rejilla {
+      max-width: 900px;
+      margin: 1rem auto 3rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: .9rem;
+    }
+
+    .tarjeta-qr {
+      background: #fff;
+      border: 3px solid var(--rojo);
+      border-radius: 14px;
+      padding: .8rem .6rem 1rem;
+      text-align: center;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .tarjeta-qr h2 {
+      margin: 0 0 .5rem;
+      background: var(--rojo);
+      color: #fff;
+      border-radius: 8px;
+      padding: .3rem;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+    }
+    .tarjeta-qr svg { width: 100%; max-width: 165px; height: auto; }
+    .tarjeta-qr p { margin: .5rem 0 0; font-size: .78rem; color: var(--gris); }
+
+    @media print {
+      body { background: #fff; }
+      .mesas-top { padding: 0 0 .5rem; }
+      .acciones, .qr-fab { display: none !important; }
+      .rejilla { max-width: none; margin: 0; gap: .5cm; }
+      .tarjeta-qr { border-width: 2px; }
+      .tarjeta-qr svg { max-width: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mesas-top">
+    <h1><i class="fa-solid fa-qrcode"></i> QRs por mesa</h1>
+    <p>Imprime y coloca un QR en cada mesa. Al escanearlo se abre la carta con la mesa ya asignada.</p>
+    <div class="acciones">
+      <button class="btn" id="imprimir" type="button"><i class="fa-solid fa-print"></i> Imprimir todos</button>
+      <a class="btn btn-secundario" href="index.html"><i class="fa-solid fa-arrow-left"></i> Volver a la carta</a>
+    </div>
+  </div>
+
+  <div class="rejilla" id="rejilla"></div>
+
+  <script src="js/qrcode.js"></script>
+  <script>
+    // URL base de la carta (la misma desde la que se abra esta página)
+    const BASE = location.href.split("mesas.html")[0] + "index.html";
+    const rejilla = document.getElementById("rejilla");
+
+    for (let mesa = 1; mesa <= 20; mesa++) {
+      const url = `${BASE}?mesa=${mesa}`;
+      const qr = qrcode(0, "M");
+      qr.addData(url);
+      qr.make();
+
+      const tarjeta = document.createElement("div");
+      tarjeta.className = "tarjeta-qr";
+      tarjeta.innerHTML = `
+        <h2>MESA ${mesa}</h2>
+        ${qr.createSvgTag({ cellSize: 5, margin: 2, scalable: true })}
+        <p>Escanea para ver la carta y pedir</p>`;
+      rejilla.appendChild(tarjeta);
+    }
+
+    document.getElementById("imprimir").addEventListener("click", () => window.print());
+  </script>
+</body>
+</html>

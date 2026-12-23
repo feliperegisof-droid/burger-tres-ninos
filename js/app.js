@@ -21,6 +21,21 @@ function iconosAlergenos(alergenos) {
     </span>`;
 }
 
+function botonesAnadir(plato) {
+  if (plato.precios) {
+    return `<div class="anadir-fila">${plato.precios.map(p => `
+      <button class="btn-anadir" type="button"
+        data-nombre="${plato.nombre} ${p.tamano}" data-precio="${p.precio}">
+        <i class="fa-solid fa-plus"></i> ${p.tamano} · ${formatearPrecio(p.precio)}
+      </button>`).join("")}</div>`;
+  }
+  return `<div class="anadir-fila">
+    <button class="btn-anadir" type="button" data-nombre="${plato.nombre}" data-precio="${plato.precio}">
+      <i class="fa-solid fa-plus"></i> Añadir · ${formatearPrecio(plato.precio)}
+    </button>
+  </div>`;
+}
+
 function pintarPlato(plato) {
   let precios = "";
   if (plato.precios) {
@@ -53,6 +68,7 @@ function pintarPlato(plato) {
       </div>
       ${plato.descripcion ? `<p class="plato-desc">${plato.descripcion}</p>` : ""}
       ${iconosAlergenos(plato.alergenos)}
+      ${botonesAnadir(plato)}
       ${complementos}
     </li>`;
 }
