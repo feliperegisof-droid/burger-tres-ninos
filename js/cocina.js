@@ -58,21 +58,32 @@ const Cocina = {
     this.timbre(); // confirmación audible
   },
 
+  /* Ding-dong de campana: dos notas (Mi -> Do) con parciales
+     de campana y decaimiento largo, como un timbre de puerta */
   timbre() {
     if (!this.sonido || !this.ctx || this.ctx.state !== "running") return;
     const t = this.ctx.currentTime;
-    [880, 660, 880].forEach((f, i) => {
-      const osc = this.ctx.createOscillator();
-      const gan = this.ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.value = f;
-      const inicio = t + i * 0.22;
-      gan.gain.setValueAtTime(0.0001, inicio);
-      gan.gain.exponentialRampToValueAtTime(0.35, inicio + 0.02);
-      gan.gain.exponentialRampToValueAtTime(0.0001, inicio + 0.18);
-      osc.connect(gan).connect(this.ctx.destination);
-      osc.start(inicio);
-      osc.stop(inicio + 0.2);
+
+    const notas = [
+      { f: 659.26, inicio: 0, dur: 1.1 },   // "Ding" (Mi5)
+      { f: 523.25, inicio: 0.35, dur: 1.6 } // "Dong" (Do5), un poco más grave y larga
+    ];
+
+    notas.forEach(({ f, inicio, dur }) => {
+      const inicioAbs = t + inicio;
+      // fundamental + parciales que dan el color de campana
+      [[1, 0.45], [2.0, 0.22], [3.01, 0.10], [4.2, 0.05]].forEach(([mult, amp]) => {
+        const osc = this.ctx.createOscillator();
+        const gan = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = f * mult;
+        gan.gain.setValueAtTime(0.0001, inicioAbs);
+        gan.gain.exponentialRampToValueAtTime(amp, inicioAbs + 0.012);
+        gan.gain.exponentialRampToValueAtTime(0.0001, inicioAbs + dur);
+        osc.connect(gan).connect(this.ctx.destination);
+        osc.start(inicioAbs);
+        osc.stop(inicioAbs + dur + 0.05);
+      });
     });
   },
 
