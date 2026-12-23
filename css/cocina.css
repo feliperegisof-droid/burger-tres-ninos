@@ -1,0 +1,250 @@
+/* =========================================================
+   BURGER TRES NIÑOS — Pantalla de cocina (Fase 3)
+   Diseño oscuro, alto contraste y letra grande para
+   verse desde la plancha.
+   ========================================================= */
+
+:root {
+  --fondo: #17130f;
+  --panel: #241d17;
+  --borde: #3a2f24;
+  --texto: #f7efe2;
+  --apagado: #9b8b78;
+  --pend: #e63946;   /* pendiente */
+  --prep: #f4a62a;   /* en preparación */
+  --listo: #34c759;  /* listo */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* ---------- Cabecera ---------- */
+.cocina-top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  background: #0f0c09;
+  border-bottom: 3px solid var(--borde);
+  padding: .7rem 1.2rem;
+}
+
+.top-marca { display: flex; align-items: center; gap: .6rem; }
+.top-marca i { color: #ff7b00; font-size: 1.7rem; }
+.top-marca h1 { font-size: 1.5rem; letter-spacing: 4px; }
+
+.top-reloj {
+  font-size: 1.9rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--amarillo, #ffc72c);
+}
+
+.top-conteos { display: flex; gap: .6rem; }
+
+.conteo {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-weight: 900;
+  font-size: 1.15rem;
+  padding: .35rem .8rem;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 2px solid var(--borde);
+}
+
+.conteo-pend i, .conteo-pend { color: var(--pend); border-color: var(--pend); }
+.conteo-prep i, .conteo-prep { color: var(--prep); border-color: var(--prep); }
+.conteo-listo i, .conteo-listo { color: var(--listo); border-color: var(--listo); }
+
+.top-acciones { margin-left: auto; display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+
+.conexion {
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--listo);
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.conexion.off { color: var(--pend); }
+.conexion i { font-size: .65rem; }
+
+.top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  background: var(--panel);
+  color: var(--texto);
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+  padding: .5rem .9rem;
+  font-weight: 700;
+  font-size: .9rem;
+  cursor: pointer;
+}
+
+.top-btn:hover { border-color: #6b5a45; }
+.top-btn.activado { border-color: var(--listo); color: var(--listo); }
+.top-btn-peligro { border-color: #7a2b2b; color: #ff8a8a; }
+.top-btn-peligro:hover { background: #3a1515; }
+
+/* ---------- Aviso de sonido ---------- */
+.aviso-sonido {
+  margin: .8rem 1.2rem 0;
+  background: #2c2412;
+  border: 2px dashed #8a6d1f;
+  color: #ffd75e;
+  border-radius: 10px;
+  padding: .7rem 1rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.aviso-sonido[hidden] { display: none; }
+
+/* ---------- Lista de pedidos ---------- */
+.cocina-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 1rem;
+  padding: 1.2rem;
+  align-items: start;
+}
+
+.cocina-vacio {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--apagado);
+  padding: 4rem 1rem;
+}
+
+.cocina-vacio i { font-size: 3.5rem; margin-bottom: .8rem; display: block; }
+.cocina-vacio p { font-size: 1.3rem; }
+
+/* ---------- Tarjeta de pedido ---------- */
+.pedido {
+  background: var(--panel);
+  border-radius: 14px;
+  border: 3px solid var(--borde);
+  overflow: hidden;
+  animation: aparece .35s ease-out;
+}
+
+@keyframes aparece {
+  from { transform: scale(.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.pedido.pendiente { border-color: var(--pend); }
+.pedido.preparacion { border-color: var(--prep); }
+.pedido.listo { border-color: var(--listo); }
+
+.pedido.nuevo { animation: parpadea 1s ease-in-out 4; }
+
+@keyframes parpadea {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(230, 57, 70, .0); }
+  50% { box-shadow: 0 0 0 8px rgba(230, 57, 70, .45); }
+}
+
+.pedido-cab {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .6rem .9rem;
+  color: #fff;
+}
+
+.pendiente .pedido-cab { background: var(--pend); }
+.preparacion .pedido-cab { background: var(--prep); color: #241d17; }
+.listo .pedido-cab { background: var(--listo); }
+
+.pedido-mesa { font-size: 1.5rem; font-weight: 900; letter-spacing: 1px; }
+.pedido-nombre { font-weight: 800; font-size: 1.05rem; opacity: .95; }
+.pedido-hora { margin-left: auto; text-align: right; font-weight: 800; font-size: .95rem; }
+.pedido-hora small { display: block; font-weight: 600; font-size: .78rem; opacity: .85; }
+
+.pedido-cuerpo { padding: .7rem .9rem; }
+
+.linea {
+  display: flex;
+  gap: .6rem;
+  align-items: baseline;
+  padding: .3rem 0;
+  border-bottom: 1px dashed #3a2f24;
+}
+
+.linea:last-child { border-bottom: none; }
+
+.linea-cant {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #ffc72c;
+  min-width: 2.2rem;
+}
+
+.linea-nombre { font-size: 1.15rem; font-weight: 700; flex: 1; }
+
+.linea-nota {
+  display: block;
+  font-size: .9rem;
+  font-style: italic;
+  color: #8fd0ff;
+  font-weight: 600;
+  margin-top: .15rem;
+}
+
+.pedido-pie {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .6rem .9rem .8rem;
+  border-top: 2px solid var(--borde);
+}
+
+.pedido-total { font-weight: 900; font-size: 1.1rem; color: #ffc72c; margin-right: auto; }
+
+.estado-txt { font-weight: 900; text-transform: uppercase; letter-spacing: 1px; font-size: .95rem; }
+.pendiente .estado-txt { color: var(--pend); }
+.preparacion .estado-txt { color: var(--prep); }
+.listo .estado-txt { color: var(--listo); }
+
+.accion {
+  border: none;
+  border-radius: 10px;
+  padding: .7rem 1.1rem;
+  font-weight: 900;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.accion:hover { filter: brightness(1.12); }
+.accion:active { transform: scale(.97); }
+.accion-prep { background: var(--prep); color: #241d17; }
+.accion-listo { background: var(--listo); }
+.accion-quitar { background: #4a3b2d; color: #e8d7bb; font-size: .85rem; padding: .55rem .8rem; }
+.accion-quitar:hover { background: #5c4a39; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 700px) {
+  .cocina-top { gap: .7rem; padding: .6rem .8rem; }
+  .top-reloj { font-size: 1.4rem; }
+  .top-acciones { margin-left: 0; width: 100%; }
+  .cocina-lista { padding: .8rem; gap: .7rem; }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cocina · Burger Tres Niños</title>
+  <link rel="stylesheet" href="assets/fa/css/all.min.css">
+  <link rel="stylesheet" href="css/cocina.css">
+</head>
+<body>
+
+  <header class="cocina-top">
+    <div class="top-marca">
+      <i class="fa-solid fa-fire-burner"></i>
+      <h1>COCINA</h1>
+    </div>
+
+    <div class="top-reloj" id="reloj">--:--:--</div>
+
+    <div class="top-conteos">
+      <span class="conteo conteo-pend"><i class="fa-solid fa-hourglass-half"></i> <span id="n-pend">0</span></span>
+      <span class="conteo conteo-prep"><i class="fa-solid fa-fire"></i> <span id="n-prep">0</span></span>
+      <span class="conteo conteo-listo"><i class="fa-solid fa-circle-check"></i> <span id="n-listo">0</span></span>
+    </div>
+
+    <div class="top-acciones">
+      <div class="conexion" id="conexion"><i class="fa-solid fa-circle"></i> Conectado</div>
+      <button class="top-btn" id="btn-sonido" type="button" title="Activar aviso sonoro">
+        <i class="fa-solid fa-bell"></i> <span id="sonido-txt">Sonido OFF</span>
+      </button>
+      <button class="top-btn top-btn-peligro" id="btn-limpiar" type="button" title="Borrar todos los pedidos">
+        <i class="fa-solid fa-trash"></i> Limpiar
+      </button>
+    </div>
+  </header>
+
+  <div class="aviso-sonido" id="aviso-sonido" hidden>
+    <i class="fa-solid fa-volume-high"></i>
+    Pulsa aquí para que suene un aviso con cada pedido nuevo
+  </div>
+
+  <main class="cocina-lista" id="lista">
+    <div class="cocina-vacio" id="vacio">
+      <i class="fa-solid fa-check-double"></i>
+      <p>Sin pedidos en cocina</p>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/cocina.js"></script>
+</body>
+</html>
