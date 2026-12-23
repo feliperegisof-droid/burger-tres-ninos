@@ -207,7 +207,7 @@ const Cocina = {
     $k("#aviso-sonido").addEventListener("click", () => this.activarSonido());
 
     $k("#btn-limpiar").addEventListener("click", async () => {
-      if (!confirm("¿Borrar TODOS los pedidos de la lista?")) return;
+      if (!confirm("¿Vaciar la cocina? Los pedidos pasarán al historial (no se borran).")) return;
       try {
         await fetch(`${API_URL}/api/pedidos`, { method: "DELETE" });
         this.conocidos.clear();

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Historial · Burger Tres Niños</title>
+  <link rel="stylesheet" href="assets/fa/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/historial.css">
+</head>
+<body>
+
+  <header class="hist-top">
+    <div class="hist-marca">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <h1>HISTORIAL</h1>
+    </div>
+    <div class="hist-acciones">
+      <a class="btn-hist" href="cocina.html"><i class="fa-solid fa-arrow-left"></i> Cocina</a>
+      <button class="btn-hist" id="btn-refrescar" type="button"><i class="fa-solid fa-rotate"></i> Actualizar</button>
+      <button class="btn-hist" id="btn-csv" type="button"><i class="fa-solid fa-file-csv"></i> Exportar CSV</button>
+      <button class="btn-hist btn-peligro" id="btn-vaciar" type="button"><i class="fa-solid fa-trash"></i> Vaciar historial</button>
+    </div>
+  </header>
+
+  <section class="hist-filtros">
+    <div class="presets" id="presets">
+      <button class="preset" data-preset="hoy" type="button"><i class="fa-solid fa-calendar-day"></i> Hoy</button>
+      <button class="preset" data-preset="ayer" type="button"><i class="fa-solid fa-calendar"></i> Ayer</button>
+      <button class="preset" data-preset="semana" type="button"><i class="fa-solid fa-calendar-week"></i> 7 días</button>
+      <button class="preset" data-preset="mes" type="button"><i class="fa-solid fa-calendar"></i> 30 días</button>
+      <button class="preset activo" data-preset="todo" type="button"><i class="fa-solid fa-table-list"></i> Todo</button>
+    </div>
+    <div class="rango">
+      <label>Desde <input type="date" id="desde"></label>
+      <label>Hasta <input type="date" id="hasta"></label>
+      <button class="btn-hist btn-sec" id="btn-aplicar" type="button"><i class="fa-solid fa-filter"></i> Aplicar</button>
+    </div>
+  </section>
+
+  <section class="hist-resumen">
+    <div class="dato">
+      <i class="fa-solid fa-receipt"></i>
+      <div><span id="d-pedidos">0</span><small>Pedidos</small></div>
+    </div>
+    <div class="dato">
+      <i class="fa-solid fa-euro-sign"></i>
+      <div><span id="d-facturado">0,00 €</span><small>Facturado</small></div>
+    </div>
+    <div class="dato">
+      <i class="fa-solid fa-chart-simple"></i>
+      <div><span id="d-ticket">0,00 €</span><small>Ticket medio</small></div>
+    </div>
+    <div class="dato">
+      <i class="fa-solid fa-trophy"></i>
+      <div><span id="d-top">—</span><small>Más vendido</small></div>
+    </div>
+  </section>
+
+  <main class="hist-lista" id="lista">
+    <div class="hist-vacio" id="vacio">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <p>No hay pedidos en este periodo</p>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/historial.js"></script>
+</body>
+</html>

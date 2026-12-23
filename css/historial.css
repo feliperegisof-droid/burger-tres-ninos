@@ -1,0 +1,258 @@
+/* =========================================================
+   BURGER TRES NIÑOS — Historial de pedidos
+   ========================================================= */
+
+body { background: #f4ead9; }
+
+/* ---------- Cabecera ---------- */
+.hist-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, var(--rojo-oscuro, #8f1414), var(--rojo, #c81f1f));
+  color: #fff;
+  padding: .8rem 1.2rem;
+  border-bottom: 5px solid var(--amarillo, #ffc72c);
+}
+
+.hist-marca { display: flex; align-items: center; gap: .6rem; }
+.hist-marca i { font-size: 1.5rem; color: var(--amarillo, #ffc72c); }
+.hist-marca h1 { margin: 0; font-size: 1.4rem; letter-spacing: 4px; }
+
+.hist-acciones { margin-left: auto; display: flex; gap: .55rem; flex-wrap: wrap; }
+
+.btn-hist {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, .45);
+  border-radius: 9px;
+  padding: .5rem .9rem;
+  font-weight: 700;
+  font-size: .88rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-hist:hover { background: rgba(255, 255, 255, .26); }
+.btn-peligro { background: rgba(0, 0, 0, .28); border-color: rgba(255, 255, 255, .3); }
+.btn-peligro:hover { background: rgba(143, 20, 20, .65); }
+.btn-sec { background: #fff; color: var(--texto, #2b2118); border: 1.5px solid #d8c9ae; }
+.btn-sec:hover { background: #fff8ec; }
+
+/* ---------- Filtros ---------- */
+.hist-filtros {
+  max-width: 1050px;
+  margin: 1.1rem auto 0;
+  padding: 0 1rem;
+  display: flex;
+  gap: .8rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.presets { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+.preset {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  background: #fff;
+  border: 1.5px solid #d8c9ae;
+  border-radius: 999px;
+  padding: .45rem .95rem;
+  font-weight: 700;
+  font-size: .88rem;
+  color: var(--texto, #2b2118);
+  cursor: pointer;
+}
+
+.preset:hover { border-color: var(--naranja, #f2711c); }
+.preset.activo {
+  background: var(--rojo, #c81f1f);
+  border-color: var(--rojo, #c81f1f);
+  color: #fff;
+}
+
+.rango {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  flex-wrap: wrap;
+  background: #fff;
+  border: 1.5px solid #d8c9ae;
+  border-radius: 10px;
+  padding: .45rem .7rem;
+}
+
+.rango label {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--gris, #7a6c5f);
+}
+
+.rango input {
+  border: 1px solid #d8c9ae;
+  border-radius: 6px;
+  padding: .3rem .4rem;
+  font-family: inherit;
+  font-size: .85rem;
+  color: var(--texto, #2b2118);
+}
+
+/* ---------- Resumen ---------- */
+.hist-resumen {
+  max-width: 1050px;
+  margin: 1rem auto 0;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: .8rem;
+}
+
+.dato {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  background: #fff;
+  border: 1.5px solid #e3d5bd;
+  border-left: 6px solid var(--amarillo, #ffc72c);
+  border-radius: 12px;
+  padding: .8rem 1rem;
+  box-shadow: var(--sombra, 0 4px 14px rgba(80, 30, 10, .12));
+}
+
+.dato i { font-size: 1.5rem; color: var(--rojo, #c81f1f); }
+.dato span { display: block; font-size: 1.35rem; font-weight: 900; color: var(--texto, #2b2118); }
+.dato small { color: var(--gris, #7a6c5f); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ---------- Lista ---------- */
+.hist-lista {
+  max-width: 1050px;
+  margin: 1.1rem auto 3rem;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.hist-vacio {
+  text-align: center;
+  color: var(--gris, #7a6c5f);
+  background: #fff;
+  border: 2px dashed #d8c9ae;
+  border-radius: 14px;
+  padding: 3rem 1rem;
+}
+
+.hist-vacio i { font-size: 2.6rem; display: block; margin-bottom: .7rem; }
+.hist-vacio p { margin: 0; font-size: 1.1rem; }
+
+/* Cabecera de día */
+.dia-cab {
+  display: flex;
+  align-items: baseline;
+  gap: .7rem;
+  color: var(--rojo-oscuro, #8f1414);
+  margin: .4rem 0 0;
+}
+
+.dia-cab i { font-size: 1.05rem; }
+.dia-cab h2 { margin: 0; font-size: 1.15rem; text-transform: capitalize; }
+.dia-cab span { font-size: .88rem; font-weight: 700; color: var(--gris, #7a6c5f); }
+
+/* Tarjeta de pedido */
+.hist-pedido {
+  background: #fff;
+  border: 1.5px solid #e3d5bd;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--sombra, 0 4px 14px rgba(80, 30, 10, .1));
+}
+
+.hp-cab {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  background: #fdf3e0;
+  border-bottom: 1.5px solid #efe0c4;
+  padding: .5rem .85rem;
+  flex-wrap: wrap;
+}
+
+.hp-hora { font-weight: 900; color: var(--rojo, #c81f1f); font-variant-numeric: tabular-nums; }
+.hp-mesa {
+  background: var(--rojo, #c81f1f);
+  color: #fff;
+  font-weight: 900;
+  font-size: .8rem;
+  border-radius: 6px;
+  padding: .18rem .5rem;
+}
+.hp-nombre { font-weight: 800; }
+.hp-total { margin-left: auto; font-weight: 900; color: var(--rojo-oscuro, #8f1414); font-size: 1.05rem; }
+
+.hp-lineas { padding: .45rem .85rem .6rem; }
+
+.hp-linea {
+  display: flex;
+  gap: .6rem;
+  align-items: baseline;
+  padding: .22rem 0;
+  font-size: .95rem;
+}
+
+.hp-linea .cant { font-weight: 900; color: var(--naranja, #f2711c); min-width: 2rem; }
+.hp-linea .nom { font-weight: 600; flex: 1; }
+.hp-linea .imp { color: var(--gris, #7a6c5f); font-size: .85rem; }
+
+.hp-notas {
+  display: block;
+  font-size: .82rem;
+  font-style: italic;
+  color: #2b6cb0;
+  font-weight: 600;
+}
+
+.hp-pie {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .45rem .85rem;
+  border-top: 1px dashed #e3d5bd;
+  font-size: .8rem;
+  color: var(--gris, #7a6c5f);
+  font-weight: 700;
+}
+
+.hp-pie .estado {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #2f9e44;
+}
+.hp-pie .borrar {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #b0b0b0;
+  cursor: pointer;
+  font-size: .85rem;
+  padding: .2rem .4rem;
+}
+.hp-pie .borrar:hover { color: var(--rojo, #c81f1f); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 700px) {
+  .hist-top { padding: .7rem .8rem; }
+  .hist-acciones { margin-left: 0; width: 100%; }
+  .hist-filtros { flex-direction: column; align-items: stretch; }
+  .rango { justify-content: space-between; }
+  .dato span { font-size: 1.15rem; }
+}
