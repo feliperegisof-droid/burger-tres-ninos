@@ -73,8 +73,10 @@
 
   <script src="js/qrcode.js"></script>
   <script>
-    // URL base de la carta (la misma desde la que se abra esta página)
-    const BASE = location.href.split("mesas.html")[0] + "index.html";
+    // URL base de la carta (la misma desde la que se abra esta página).
+    // new URL('.', ...) funciona aunque el hosting quite la extensión .html
+    // (Cloudflare Pages redirige /mesas.html -> /mesas).
+    const BASE = new URL(".", location.href).href + "index.html";
     const rejilla = document.getElementById("rejilla");
 
     for (let mesa = 1; mesa <= 20; mesa++) {
