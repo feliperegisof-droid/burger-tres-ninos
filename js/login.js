@@ -11,11 +11,14 @@
     return;
   }
 
-  /* A dónde volver tras el login (solo páginas nuestras) */
+  /* A dónde volver tras el login (solo páginas nuestras).
+     Acepta "cocina" y "cocina.html": Cloudflare Pages redirige las URL
+     sin extensión, así que el parámetro puede llegar de las dos formas. */
   function destino() {
     const ir = new URLSearchParams(location.search).get("ir");
-    const validas = ["cocina.html", "historial.html", "mesas.html", "index.html"];
-    return validas.includes(ir) ? ir : "cocina.html";
+    const nombre = String(ir || "").replace(/\.html$/, "");
+    const validas = ["cocina", "historial", "mesas", "index"];
+    return validas.includes(nombre) ? `${nombre}.html` : "cocina.html";
   }
 
   /* Mostrar / ocultar contraseña */
