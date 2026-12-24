@@ -12,10 +12,28 @@ const Comanda = {
   init() {
     const params = new URLSearchParams(location.search);
     const mesaParam = Number(params.get("mesa"));
+
     if (Number.isInteger(mesaParam) && mesaParam >= 1 && mesaParam <= 20) {
       this.mesa = mesaParam;
+      // La guardamos en la pestaña para que un refresco no la pierda
+      try { sessionStorage.setItem("mesa", String(mesaParam)); } catch {}
+    } else if (!params.has("mesa")) {
+      // Sin mesa en el enlace (refresco): recuperar la de esta pestaña
+      try {
+        const guardada = Number(sessionStorage.getItem("mesa"));
+        if (Number.isInteger(guardada) && guardada >= 1 && guardada <= 20) this.mesa = guardada;
+      } catch {}
+    }
+
+    // La mesa NO se queda en la barra de direcciones:
+    // el número viaja solo en memoria y el pedido se envía por POST
+    if (params.has("mesa")) {
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
+
+    if (this.mesa) {
       $c("#mesa-badge").hidden = false;
-      $c("#mesa-numero").textContent = mesaParam;
+      $c("#mesa-numero").textContent = this.mesa;
     }
 
     // Si no vino en el QR, dejamos elegir mesa en la comanda
