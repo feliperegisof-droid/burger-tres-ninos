@@ -1,16 +1,19 @@
 # CHECKPOINT — Burger Tres Niños (24 dic 2026)
 
-> **Punto de retorno**: antes de mudar la carta a otro hosting (Opción 2) para ocultar la URL de GitHub.
+> **Punto de retorno**: tras mudar la carta a Cloudflare Pages (Opción 2) para ocultar la URL de GitHub.
 
 ## Estado actual — TODO PUBLICADO Y VERIFICADO
 
 ### Infraestructura
-- **Carta (frontend)**: GitHub Pages — https://feliperegisof-droid.github.io/burger-tres-ninos/
-  - Repo local: `burger-tres-ninos/` (branch `master`, último commit `6ea3e89`)
+- **Carta (frontend)**: **Cloudflare Pages** — https://burger-tres-ninos.pages.dev (URL principal, sin GitHub)
+  - Repo local: `burger-tres-ninos/` (branch `master`, último commit `6920cc2`)
+  - GitHub Pages (`feliperegisof-droid.github.io/burger-tres-ninos/`) sigue activo como respaldo
+  - Despliegue automático desde Git (push a master → deploy)
 - **API (backend)**: Render (plan gratis) — https://burger-tres-ninos-api.onrender.com
-  - Repo local: `burger-tres-ninos-api/` (branch `master`, último commit `578efab`)
-  - Versión desplegada: **v4.2.1** (PostgreSQL gratis, blueprint `render.yaml`)
+  - Repo local: `burger-tres-ninos-api/` (branch `master`, último commit `2362283`)
+  - Versión desplegada: **v4.2.2** (PostgreSQL gratis, blueprint `render.yaml`)
   - Auto-deploy activado (push a master → deploy)
+  - CORS permite: `burger-tres-ninos.pages.dev`, `feliperegisof-droid.github.io`, localhost
 
 ### Páginas
 | Página | URL |
@@ -28,12 +31,12 @@
 5. **Fase 5** — Historial de pedidos: "Quitar"/"Limpiar" **archivan** (borrado lógico); `/historial.html` con totales, filtros (hoy/ayer/7d/30d/todo + rango libre), CSV y borrado definitivo
 
 ### Pruebas (todas en verde al guardar este checkpoint)
-- Local JSON: **36/36** (`test.ps1`)
+- Local JSON: **37/37** (`test.ps1`, incluye CORS Cloudflare)
 - Local PostgreSQL (pg-mem): **32/32** (`test-pg-local.js`)
 - Migración tabla vieja→nueva: **9/9** (`test-migracion.js`)
-- Producción: **18/18** (`test-produccion.ps1`)
-- E2E navegador producción: ✅ (historial: 4 pedidos, 54,90 €, filtros, CSV, 0 errores)
-- Producción limpia: 0 pedidos vivos, 0 historial
+- Producción: **19/19** (`test-produccion.ps1`, incluye CORS Cloudflare)
+- E2E navegador producción: ✅ carta 63 platos, pedido → cocina, cocina conectada, 20 QRs con URL correcta, historial conectado, 0 errores
+- Incidencia resuelta: Cloudflare redirige `/mesas.html` → `/mesas` y rompía el cálculo de `BASE` en QRs → fix con `new URL(".", location.href)`
 
 ### Incidencias resueltas
 - Deploy v4.2.0 falló: `CREATE INDEX` sobre columna `archivado` se ejecutaba antes del `ALTER TABLE` → reordenado en `preparar()` (fix v4.2.1)
@@ -45,13 +48,23 @@
 
 ---
 
-## Pendiente — Siguiente paso inmediato
-**Opción 2 elegida**: mudar la carta a un hosting con subdominio neutral (Netlify `*.netlify.app` o Cloudflare Pages `*.pages.dev`) para que el QR **no muestre `feliperegisof-droid.github.io`**.
+## Hecho — Mudanza a Cloudflare Pages (Opción 2) ✅
+- Carta publicada en **https://burger-tres-ninos.pages.dev** (sin GitHub en la URL)
+- GitHub Pages sigue activo como respaldo
+- CORS actualizado en API (v4.2.2) — permite el nuevo origen
+- QRs regenerados con la nueva URL (fix de `BASE` para URLs sin .html)
+- E2E verificado: carta → pedido → cocina → historial, todo desde la nueva URL
+- Resumen de URLs nuevas:
+  | Página | URL nueva |
+  |---|---|
+  | Carta | `https://burger-tres-ninos.pages.dev/` |
+  | QRs | `https://burger-tres-ninos.pages.dev/mesas.html` |
+  | Cocina | `https://burger-tres-ninos.pages.dev/cocina.html` |
+  | Historial | `https://burger-tres-ninos.pages.dev/historial.html` |
 
-- Pendiente de decidir: **Netlify** vs **Cloudflare Pages** (ambos gratis)
-- La API de Render no cambia (solo el frontend)
-- Tras mudanza: actualizar `BASE` en `mesas.html`, comprobar CORS en el API, regenerar QRs y verificar E2E
-- Alternativa futura (Opción 1): dominio propio ~10-15€/año → el QR mostraría p.ej. `burgertresninos.es`
+### Opciones futuras
+- **Opción 1**: dominio propio ~10-15€/año → el QR mostraría p.ej. `burgertresninos.es` (Cloudflare vende dominios desde el dashboard)
+- Apagar GitHub Pages si ya no se quiere respaldo (opcional)
 
 ### Otras ideas pendientes
 - Pantalla "Tu pedido" para el cliente (seguimiento en tiempo real)
