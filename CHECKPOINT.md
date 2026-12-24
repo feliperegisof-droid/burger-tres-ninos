@@ -6,9 +6,11 @@
 
 ### Infraestructura
 - **Carta (frontend)**: **Cloudflare Pages** — https://burger-tres-ninos.pages.dev (URL principal, sin GitHub)
-  - Repo local: `burger-tres-ninos/` (branch `master`, último commit `6920cc2`)
+  - Repo local: `burger-tres-ninos/` (branch `master`, último commit `f730644`)
   - GitHub Pages (`feliperegisof-droid.github.io/burger-tres-ninos/`) sigue activo como respaldo
   - Despliegue automático desde Git (push a master → deploy)
+  - **URL limpia**: la mesa del QR se lee al cargar y se quita de la barra de direcciones
+    (`history.replaceState` + `sessionStorage` para refrescos); el pedido va por POST
 - **API (backend)**: Render (plan gratis) — https://burger-tres-ninos-api.onrender.com
   - Repo local: `burger-tres-ninos-api/` (branch `master`, último commit `2362283`)
   - Versión desplegada: **v4.2.2** (PostgreSQL gratis, blueprint `render.yaml`)
@@ -36,6 +38,7 @@
 - Migración tabla vieja→nueva: **9/9** (`test-migracion.js`)
 - Producción: **19/19** (`test-produccion.ps1`, incluye CORS Cloudflare)
 - E2E navegador producción: ✅ carta 63 platos, pedido → cocina, cocina conectada, 20 QRs con URL correcta, historial conectado, 0 errores
+- E2E mesa sin URL (v4): ✅ `?mesa=5` se lee y se limpia al cargar, badge "Mesa 5", POST `{"mesa":5...}`, refresco conserva mesa, pestaña nueva sin QR muestra selector
 - Incidencia resuelta: Cloudflare redirige `/mesas.html` → `/mesas` y rompía el cálculo de `BASE` en QRs → fix con `new URL(".", location.href)`
 
 ### Incidencias resueltas
