@@ -12,6 +12,10 @@ const Historial = {
   temporizador: null,
 
   init() {
+    // Página de administrador: sin sesión, al login
+    if (!Auth.proteger()) return;
+    Auth.montarSalir($h("#btn-salir"));
+
     this.montarEventos();
     this.ponerFechasInputs();
     this.cargar();
@@ -62,7 +66,7 @@ const Historial = {
     if (this.hasta) params.set("hasta", this.hasta.toISOString());
 
     try {
-      const resp = await fetch(`${API_URL}/api/historial?${params.toString()}`);
+      const resp = await Auth.fetch(`${API_URL}/api/historial?${params.toString()}`);
       if (!resp.ok) throw new Error("HTTP " + resp.status);
       this.datos = await resp.json();
       this.pintarResumen();
@@ -226,7 +230,7 @@ const Historial = {
       try {
         let url = `${API_URL}/api/historial`;
         if (this.desde) url += `?desde=${this.desde.toISOString()}`;
-        await fetch(url, { method: "DELETE" });
+        await Auth.fetch(url, { method: "DELETE" });
         await this.cargar();
       } catch { alert("No se pudo conectar con el servidor."); }
     });
@@ -236,7 +240,7 @@ const Historial = {
       if (!btn) return;
       if (!confirm("¿Borrar este pedido del historial definitivamente?")) return;
       try {
-        await fetch(`${API_URL}/api/historial/${btn.dataset.id}`, { method: "DELETE" });
+        await Auth.fetch(`${API_URL}/api/historial/${btn.dataset.id}`, { method: "DELETE" });
         await this.cargar();
       } catch { alert("No se pudo conectar con el servidor."); }
     });

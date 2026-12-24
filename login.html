@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administrador · Burger Tres Niños</title>
+  <link rel="stylesheet" href="assets/fa/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+  <main class="login-caja">
+    <div class="login-tarjeta">
+      <div class="login-marca">
+        <i class="fa-solid fa-lock"></i>
+        <h1>BURGER TRES NIÑOS</h1>
+        <p>Panel de administrador</p>
+      </div>
+
+      <form id="login-form" autocomplete="off">
+        <label for="login-clave">
+          <i class="fa-solid fa-key"></i> Contraseña
+        </label>
+        <div class="login-campo">
+          <input type="password" id="login-clave" placeholder="Contraseña" required autofocus>
+          <button type="button" id="login-ojo" title="Mostrar contraseña">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+
+        <p class="login-error" id="login-error" hidden></p>
+
+        <button type="submit" class="login-btn" id="login-enviar">
+          <i class="fa-solid fa-right-to-bracket"></i> Entrar
+        </button>
+      </form>
+
+      <a class="login-volver" href="index.html">
+        <i class="fa-solid fa-arrow-left"></i> Volver a la carta
+      </a>
+    </div>
+  </main>
+
+  <script src="js/config.js?v=4.3.0"></script>
+  <script src="js/auth.js?v=4.3.1"></script>
+  <script src="js/login.js?v=4.3.0"></script>
+</body>
+</html>

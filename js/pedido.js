@@ -187,7 +187,7 @@ const Comanda = {
     try {
       const resp = await fetch(`${API_URL}/api/pedidos`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "X-Token-Sitio": TOKEN_SITIO },
         body: JSON.stringify({
           mesa,
           nombre,

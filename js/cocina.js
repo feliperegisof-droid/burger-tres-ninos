@@ -14,6 +14,10 @@ const Cocina = {
   yaCargado: false,
 
   init() {
+    // Página de administrador: sin sesión, al login
+    if (!Auth.proteger()) return;
+    Auth.montarSalir($k("#btn-salir"));
+
     this.pintarReloj();
     setInterval(() => this.pintarReloj(), 1000);
 
@@ -90,7 +94,7 @@ const Cocina = {
   /* ---------- Consulta al servidor ---------- */
   async consultar() {
     try {
-      const resp = await fetch(`${API_URL}/api/pedidos`);
+      const resp = await Auth.fetch(`${API_URL}/api/pedidos`);
       if (!resp.ok) throw new Error("HTTP " + resp.status);
       const pedidos = await resp.json();
 
@@ -209,7 +213,7 @@ const Cocina = {
     $k("#btn-limpiar").addEventListener("click", async () => {
       if (!confirm("¿Vaciar la cocina? Los pedidos pasarán al historial (no se borran).")) return;
       try {
-        await fetch(`${API_URL}/api/pedidos`, { method: "DELETE" });
+        await Auth.fetch(`${API_URL}/api/pedidos`, { method: "DELETE" });
         this.conocidos.clear();
         this.flash.clear();
         await this.consultar();
@@ -222,11 +226,11 @@ const Cocina = {
       const { id, acc } = btn.dataset;
       try {
         if (acc === "quitar") {
-          await fetch(`${API_URL}/api/pedidos/${id}`, { method: "DELETE" });
+          await Auth.fetch(`${API_URL}/api/pedidos/${id}`, { method: "DELETE" });
         } else {
-          await fetch(`${API_URL}/api/pedidos/${id}/estado`, {
+          await Auth.fetch(`${API_URL}/api/pedidos/${id}/estado`, {
             method: "PATCH",
-            headers: { "Content-Type": "application/json" },
+            headers: Auth.cabeceras({ "Content-Type": "application/json" }),
             body: JSON.stringify({ estado: acc })
           });
         }
