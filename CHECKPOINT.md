@@ -1,29 +1,31 @@
 # CHECKPOINT — Burger Tres Niños (24 dic 2026)
 
-> **Punto de retorno**: tras mudar la carta a Cloudflare Pages (Opción 2) para ocultar la URL de GitHub.
+> **Punto de retorno**: Fase 6 (seguridad) publicada — login de administrador, token de API y pedidos por POST.
 
 ## Estado actual — TODO PUBLICADO Y VERIFICADO
 
 ### Infraestructura
 - **Carta (frontend)**: **Cloudflare Pages** — https://burger-tres-ninos.pages.dev (URL principal, sin GitHub)
-  - Repo local: `burger-tres-ninos/` (branch `master`, último commit `f730644`)
+  - Repo local: `burger-tres-ninos/` (branch `master`, último commit `5954ce0`)
   - GitHub Pages (`feliperegisof-droid.github.io/burger-tres-ninos/`) sigue activo como respaldo
   - Despliegue automático desde Git (push a master → deploy)
   - **URL limpia**: la mesa del QR se lee al cargar y se quita de la barra de direcciones
     (`history.replaceState` + `sessionStorage` para refrescos); el pedido va por POST
 - **API (backend)**: Render (plan gratis) — https://burger-tres-ninos-api.onrender.com
-  - Repo local: `burger-tres-ninos-api/` (branch `master`, último commit `2362283`)
-  - Versión desplegada: **v4.2.2** (PostgreSQL gratis, blueprint `render.yaml`)
+  - Repo local: `burger-tres-ninos-api/` (branch `master`, último commit `2ff29c7`)
+  - Versión desplegada: **v4.3.0** (PostgreSQL gratis, blueprint `render.yaml`)
   - Auto-deploy activado (push a master → deploy)
   - CORS permite: `burger-tres-ninos.pages.dev`, `feliperegisof-droid.github.io`, localhost
+    (cabeceras `Authorization` y `X-Token-Sitio`)
 
 ### Páginas
 | Página | URL |
 |---|---|
 | Carta (63 platos, 7 categorías) | `/index.html` |
-| QRs por mesa (1–20, descarga PNG) | `/mesas.html` |
-| Cocina (3 estados + sonido ding-dong) | `/cocina.html` |
-| Historial de pedidos (filtros, CSV) | `/historial.html` |
+| Login de administrador | `/login.html` (Cloudflare: `/login`) |
+| QRs por mesa (1–20, descarga PNG) | `/mesas.html` (protegido) |
+| Cocina (3 estados + sonido ding-dong) | `/cocina.html` (protegido) |
+| Historial de pedidos (filtros, CSV) | `/historial.html` (protegido) |
 
 ### Funcionalidad completada
 1. **Fase 1** — Carta con logo, alérgenos FontAwesome, teléfono 624 061 788 clicable
@@ -31,15 +33,27 @@
 3. **Fase 3** — Pantalla de cocina: pendiente → preparación → listo; sonido ding-dong (WebAudio); polling 5s
 4. **Fase 4** — PostgreSQL en Render (migración desde JSON; capa dual en `server.js`)
 5. **Fase 5** — Historial de pedidos: "Quitar"/"Limpiar" **archivan** (borrado lógico); `/historial.html` con totales, filtros (hoy/ayer/7d/30d/todo + rango libre), CSV y borrado definitivo
+6. **Fase 6 (seguridad)** — Login de administrador (`tresniños`) para Cocina/Historial/QRs; token de sitio (`X-Token-Sitio`) para crear pedidos; rutas admin exigen `Authorization: Bearer` (token HMAC de 24 h); login limitado a 10 intentos/min
+
+### Seguridad (Fase 6, v4.3.0)
+- **Login**: `POST /api/login` con `ADMIN_CLAVE` → token HMAC-SHA256 (caduca 24 h, `crypto.timingSafeEqual`)
+- **Carta pública**: solo lee; para crear pedido envía `X-Token-Sitio` (debe coincidir con la env var `TOKEN_SITIO`)
+- **Rutas admin** (GET/PATCH/DELETE de pedidos e historial): cabecera `Authorization: Bearer <token>`
+- **Frontend**: `js/auth.js` (sesión en localStorage, `Auth.fetch` añade Authorization y vuelve al login con 401), botón "Salir" en las 3 páginas admin, `login.html` con ojo de contraseña y vuelta a la página pedida (`?ir=`)
+- **Cache-busting**: scripts con `?v=4.3.x` (evita servir JS antiguo desde caché)
+- **Pendiente en Render**: fijar las env vars `ADMIN_CLAVE=tresniños`, `SECRETO` (valor fuerte) y `TOKEN_SITIO=bn-sitio-2026`. Hoy funcionan con los valores por defecto de `server.js` — cambiarlos endurece la seguridad (Dashboard de Render → Settings → Environment)
 
 ### Pruebas (todas en verde al guardar este checkpoint)
-- Local JSON: **37/37** (`test.ps1`, incluye CORS Cloudflare)
-- Local PostgreSQL (pg-mem): **32/32** (`test-pg-local.js`)
-- Migración tabla vieja→nueva: **9/9** (`test-migracion.js`)
-- Producción: **19/19** (`test-produccion.ps1`, incluye CORS Cloudflare)
-- E2E navegador producción: ✅ carta 63 platos, pedido → cocina, cocina conectada, 20 QRs con URL correcta, historial conectado, 0 errores
-- E2E mesa sin URL (v4): ✅ `?mesa=5` se lee y se limpia al cargar, badge "Mesa 5", POST `{"mesa":5...}`, refresco conserva mesa, pestaña nueva sin QR muestra selector
-- Incidencia resuelta: Cloudflare redirige `/mesas.html` → `/mesas` y rompía el cálculo de `BASE` en QRs → fix con `new URL(".", location.href)`
+- Local JSON: **48/48** (`test.ps1`, incluye 12 checks de seguridad)
+- Local PostgreSQL (pg-mem): **40/40** (`test-pg-local.js`)
+- Migración tabla vieja→nueva: **10/10** (`test-migracion.js`)
+- Producción: **27/27** (`test-produccion.ps1`, login + 401 + CORS Authorization)
+- E2E navegador local: ✅ sin sesión → login, login `tresniños` → cocina conectada, historial, 20 QRs, pedido con `X-Token-Sitio` → aparece en cocina, "Salir" borra la sesión
+- E2E navegador producción: ✅ mismo flujo completo en `burger-tres-ninos.pages.dev` + Render v4.3.0; producción limpia (0 pedidos, 0 historial)
+- Incidencias resueltas en la Fase 6:
+  - `Auth.fetch` no añadía `Authorization` → 401 perpetuo en cocina (fix en `js/auth.js`)
+  - `destino()` del login no aceptaba `?ir=cocina` sin `.html` (Cloudflare redirige URL)
+  - Caché del navegador servía `config.js` antiguo → cache-busting `?v=`
 
 ### Incidencias resueltas
 - Deploy v4.2.0 falló: `CREATE INDEX` sobre columna `archivado` se ejecutaba antes del `ALTER TABLE` → reordenado en `preparar()` (fix v4.2.1)
@@ -83,10 +97,10 @@ cd "C:\Users\ASUS\Documents\Default Project\burger-tres-ninos-api"  ; node serve
 
 # Tests
 cd burger-tres-ninos-api
-powershell -ExecutionPolicy Bypass -File test.ps1             # 36 checks
-node test-pg-local.js                                          # 32 checks
-node test-migracion.js                                         # 9 checks
-powershell -ExecutionPolicy Bypass -File test-produccion.ps1  # 18 checks
+powershell -ExecutionPolicy Bypass -File test.ps1             # 48 checks
+node test-pg-local.js                                          # 40 checks
+node test-migracion.js                                         # 10 checks
+powershell -ExecutionPolicy Bypass -File test-produccion.ps1  # 27 checks
 
 # Estado de producción
 node -e "fetch('https://burger-tres-ninos-api.onrender.com/api/salud').then(r=>r.text()).then(console.log)"
